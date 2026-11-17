@@ -100,7 +100,7 @@ def ingest_posts(input_file: str, output_file: str):
             source=row["source"],
             doc_type="post",
             source_url=row["source_url"],
-            time_utc=float(row["time_utc"]),
+            time_utc=row["time_utc"],
             upvote=row["upvote"],
             num_comments=row["num_comments"],
         )
