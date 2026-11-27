@@ -22,7 +22,7 @@ def chunk_doc(line: dict, chunk_size: int, chunk_overlap: int) -> list[dict]:
 
     # Save each chunk with metadata
     for i, chunk in enumerate(chunks):
-        chunk_doc = {
+        record = {
             "parent_id": line.get("id"),
             "title": line.get("title", ""),
             "chunk_id": f"{line.get('id')}_chunk_{i}",
@@ -35,13 +35,13 @@ def chunk_doc(line: dict, chunk_size: int, chunk_overlap: int) -> list[dict]:
             "upvote": line.get("upvote"),
             "num_comments": line.get("num_comments"),
         }
-        validate(record=chunk_doc, fields=CHUNK_FIELDS)
-        docs.append(chunk_doc)
+        validate(record=record, fields=CHUNK_FIELDS)
+        docs.append(record)
     return docs
 
 
 def chunk_all(
-    input_files: list[str], output_file: str, chunk_size: int, chunk_overlap: str
+    input_files: list[str], output_file: str, chunk_size: int, chunk_overlap: int
 ):
     """Chunk every document in the cleaned jsonl files and write one chunk file.
 

@@ -1,6 +1,6 @@
 """Shared helpers for ingesting Reddit data into a unified document schema.
 
-Every cleaned doc is a dict with the same keys (see ``SCHEMA``):
+Every cleaned doc is a dict with the same keys (see ``DOC_FIELDS``):
 id, title, post, source, links, doc_type, source_url,
 time_utc, upvote, num_comments.
 """
@@ -118,6 +118,6 @@ def make_doc(
         "upvote": _num(upvote, float),
         "num_comments": _num(num_comments, int),
     }
-    # assert list(doc) == DOC_FIELDS, "doc keys drifted from SCHEMA"
+
     validate(record=doc, fields=DOC_FIELDS)
     return doc
