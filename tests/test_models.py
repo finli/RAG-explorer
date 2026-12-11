@@ -2,8 +2,7 @@
 
 from dataclasses import fields
 
-from rag_explorer.data_prep.schema import CHUNK_FIELDS
-
+from rag_explorer.schema import CHUNK_FIELDS
 from rag_explorer.vector_store.models import RetrievalResult
 
 
