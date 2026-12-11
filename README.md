@@ -60,6 +60,8 @@ Step 1: Vector DB (retrieval layer)
 
     embeddings = model.encode(chunks)
 
+    Embeddings are generated using all-MiniLM-L6-v2. Vectors are L2-normalized and indexed in FAISS using inner-product search, which is equivalent to cosine similarity retrieval. The top-k nearest chunks are retrieved as context for generation.
+
 
     3. FAISS storage
     import faiss
@@ -76,6 +78,8 @@ Step 2: Query and Retrieval
     embed query
     search FAISS
     return top-k chunks
+
+Qwen 3 8B was tested but was not practical on my hardware due to memory pressure and latency. Qwen 3 4B provided significantly faster iteration with acceptable answer quality.
 
 Step 3: Agent Layer
     retrieve → agent decides what to do
