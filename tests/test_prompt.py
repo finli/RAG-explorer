@@ -7,16 +7,18 @@ from rag_explorer.vector_store.models import RetrievalResult
 def test_prompt_contains_context():
     """Verify that the generated prompt contains the query and context."""
     result = RetrievalResult(
-        score=0.5,
-        chunk_id="1234",
         parent_id="54321",
         title="title",
+        chunk_id="1234",
         text="This is a text",
-        urls=["http://www.wikipedia.com"],
+        source="source",
+        links=["http://www.wikipedia.com"],
+        doc_type="post",
+        source_url=None,
         time_utc=1234.5,
         upvote=0,
         num_comments=0,
-        source="source",
+        score=0.5,
     )
 
     prompt = return_prompt(
