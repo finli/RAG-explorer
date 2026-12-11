@@ -22,7 +22,7 @@ def prepare_data(
     the necessary processing steps only when required.
     """
     # Ingest posts
-    if not Path("data/posts_deduped.json").exists():
+    if not Path("data/posts_deduped.jsonl").exists():
         remove_duplicates(
             input_dir="data/raw/posts", output_file="data/posts_deduped.jsonl"
         )
@@ -57,30 +57,35 @@ def prepare_data(
         )
 
 
-# Create the model once
-model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+def main():
+    """Prepare the data, then answer a sample question with retrieval."""
+    # Create the model once
+    model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 
-# Clean, chunk, and embed data
-prepare_data(model=model)
+    # Clean, chunk, and embed data
+    prepare_data(model=model)
+
+    # Get answers
+    index, metadata = load_faiss_index(
+        index_file="data/vector.faiss",
+        metadata_file="data/vector_metadata.jsonl",
+    )
+
+    question = "acne treatment products"
+    results = retrieve(
+        query=question,
+        model=model,
+        index=index,
+        metadata=metadata,
+    )
+    filtered_results = filter_results(results, score_threshold=0.4)
+
+    print("filtered_results", filtered_results)
+
+    prompt = return_prompt(filtered_results, query=question)
+
+    print(get_response(prompt))
 
 
-# Get answers
-index, metadata = load_faiss_index(
-    index_file="data/vector.faiss",
-    metadata_file="data/vector_metadata.jsonl",
-)
-
-question = "acne treatment products"
-results = retrieve(
-    query=question,
-    model=model,
-    index=index,
-    metadata=metadata,
-)
-filtered_results = filter_results(results, score_threshold=0.4)
-
-print("filtered_results", filtered_results)
-
-prompt = return_prompt(filtered_results, query=question)
-
-print(get_response(prompt))
+if __name__ == "__main__":
+    main()
