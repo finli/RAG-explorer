@@ -10,7 +10,7 @@ import html
 import re
 import unicodedata
 
-from ..schema import DOC_FIELDS, validate
+from rag_explorer.schema import DOC_FIELDS, validate
 
 # Remove markdown from before links [text](url) or [text] (url)
 MD_LINK = re.compile(r"\[([^\]]+)\]\s?\(https?://[^)\s]+\)")

@@ -2,8 +2,9 @@
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
+from rag_explorer.schema import CHUNK_FIELDS, validate
+
 from .jsonl import read_jsonl, write_jsonl
-from .schema import CHUNK_FIELDS, validate
 
 
 def chunk_doc(line: dict, chunk_size: int, chunk_overlap: int) -> list[dict]:

@@ -3,7 +3,7 @@
 import faiss
 from sentence_transformers import SentenceTransformer
 
-from rag_explorer.data_prep.schema import VECTOR_FIELDS, validate
+from rag_explorer.schema import VECTOR_FIELDS, validate
 
 from .jsonl import read_jsonl, write_jsonl
 
