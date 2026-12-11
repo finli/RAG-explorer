@@ -98,10 +98,13 @@ def make_doc(
         num_comments (int, optional): The number of comments.
 
     Returns:
-        dict: A document with exactly the keys in ``SCHEMA``.
+        dict: A document with exactly the keys in ``DOC_FIELDS``.
     """
     clean_title = clean_field(title)
-    key = source_url or f"{clean_title}_{time_utc}"
+    clean_post = clean_field(post)
+    # Posts have no source_url, so the post text is part of the key; otherwise
+    # near-identical posts sharing a title and time would get the same id.
+    key = source_url or f"{clean_title}_{time_utc}_{clean_post}"
 
     # extract links from the raw text, before URLs are replaced by [URL]
     links = list(dict.fromkeys(URL.findall(html.unescape(post))))  # deduped, in order
@@ -109,7 +112,7 @@ def make_doc(
     doc = {
         "id": hashlib.sha1(key.encode()).hexdigest()[:12],
         "title": clean_title,
-        "post": clean_field(post),
+        "post": clean_post,
         "source": source.lower(),
         "links": links,
         "doc_type": doc_type,
