@@ -6,7 +6,14 @@ import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
+from rag_explorer.schema import CHUNK_FIELDS
+
 from .models import RetrievalResult
+
+# On macOS, torch and faiss each bundle their own OpenMP runtime. If torch is
+# imported first, a multithreaded faiss search segfaults. A flat-index search
+# over this data is fast on one thread, so turn off faiss's OpenMP threading.
+faiss.omp_set_num_threads(1)
 
 
 def load_faiss_index(index_file: str, metadata_file: str):
@@ -55,16 +62,8 @@ def retrieve(query: str, model: SentenceTransformer, index, metadata, k: int = 5
     for score, idx in zip(similarities[0], ids[0], strict=True):
         results.append(
             RetrievalResult(
+                **{field: metadata[idx][field] for field in CHUNK_FIELDS},
                 score=float(score),
-                chunk_id=metadata[idx]["chunk_id"],
-                parent_id=metadata[idx]["parent_id"],
-                title=metadata[idx]["title"],
-                text=metadata[idx]["text"],
-                urls=metadata[idx]["urls"],
-                time_utc=metadata[idx]["time_utc"],
-                upvote=metadata[idx]["upvote"],
-                num_comments=metadata[idx]["num_comments"],
-                source=metadata[idx]["source"],
             )
         )
 
